@@ -11,9 +11,9 @@
         @csrf
         <input type="email" name="email" placeholder="Enter your email" required> <br>
         <input type="password" name="password" placeholder="Enter your password" required> <br>
-        <button type="submit">Login</button>
-        <a href="{{ route('registration') }}">Don't have an account? Register</a>
-        <a href="{{ route('home') }}">Go to Home</a>
+        <button type="submit">Login</button><br>
+        <span>Don't have an account? <a href="{{ route('register') }}"> Register</a></span><br>
+        <a href="/">Go to Home</a>
 
         @if(session('error'))
             <p style="color: red;">{{ session('error') }}</p>

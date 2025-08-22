@@ -7,15 +7,15 @@
     <title>RBAC</title>
 </head>
 <body>
-<form  action="" method="POST">
+<form  action="{{ route('registercheck') }}" method="POST">
     @csrf
     <input type="text" name="name" placeholder="Enter your name" required> <br>
     <input type="email" name="email" placeholder="Enter your email" required> <br>
     <input type="password" name="password" placeholder="Enter your password" required> <br>
-    <input type="password" name="confirm_password" placeholder="Confirm your password" required> <br>
-    <button type="submit">Register</button>
-    <a href="{{ route('login') }}">Already have an account? Login</a>
-    <a href="{{ route('home') }}">Go to Home</a>
+    <input type="password" name="password_confirmation" placeholder="Confirm your password" required> <br>
+    <button type="submit">Register</button><br>
+    <span>Already have an account?<a href="{{ route('login') }}"> Login</a></span><br>
+    <a href="/">Go to Home</a>
     @if(session('error'))
         <p style="color: red;">{{ session('error') }}</p>
     @endif
@@ -31,7 +31,7 @@
     @endif
     @if(session('message'))
         <p style="color: green;">{{ session('message') }}</p>
-    @endif      
+    @endif
 </form>
 </body>
 </html>
